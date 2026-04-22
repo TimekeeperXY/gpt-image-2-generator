@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ImagePlus, Sparkles, History, Download, Trash2, Maximize2, Loader2, Image as ImageIcon } from 'lucide-react';
+import { ImagePlus, Sparkles, History, Download, Trash2, Maximize2, Loader2, Image as ImageIcon, Settings, X, Key } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { db, saveGeneration, getHistory } from './db';
 
@@ -24,6 +24,8 @@ export default function App() {
   const [refImages, setRefImages] = useState([]); // Array of { id, preview, base64 }
   const [isGenerating, setIsGenerating] = useState(false);
   const [generations, setGenerations] = useState([]);
+  const [apiKey, setApiKey] = useState(() => localStorage.getItem('gpt_image_api_key') || '');
+  const [showSettings, setShowSettings] = useState(false);
   const fileInputRef = useRef(null);
 
   // Load history on mount
@@ -34,6 +36,11 @@ export default function App() {
   const loadHistory = async () => {
     const history = await getHistory();
     setGenerations(history);
+  };
+
+  const handleApiKeyChange = (value) => {
+    setApiKey(value);
+    localStorage.setItem('gpt_image_api_key', value);
   };
 
   const handleImageUpload = (e) => {
@@ -71,7 +78,7 @@ export default function App() {
       const response = await fetch(API_URL, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${API_TOKEN}`,
+          'Authorization': `Bearer ${apiKey || API_TOKEN}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(payload)
@@ -128,12 +135,59 @@ export default function App() {
     <div className="app-container">
       {/* Sidebar */}
       <aside className="sidebar">
-        <header style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
-          <div style={{ background: 'var(--accent-gradient)', padding: '0.5rem', borderRadius: '10px' }}>
-            <Sparkles size={24} color="white" />
+        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <div style={{ background: 'var(--accent-gradient)', padding: '0.5rem', borderRadius: '10px' }}>
+              <Sparkles size={24} color="white" />
+            </div>
+            <h1 style={{ fontSize: '1.25rem', fontWeight: '700', letterSpacing: '-0.02em' }}>GPT-IMAGE-2 PRO</h1>
           </div>
-          <h1 style={{ fontSize: '1.25rem', fontWeight: '700', letterSpacing: '-0.02em' }}>GPT-IMAGE-2 PRO</h1>
+          <button 
+            onClick={() => setShowSettings(!showSettings)}
+            style={{ background: 'transparent', border: 'none', color: showSettings ? 'var(--accent-primary)' : 'var(--text-muted)', cursor: 'pointer', transition: 'all 0.2s' }}
+          >
+            <Settings size={20} />
+          </button>
         </header>
+
+        <AnimatePresence>
+          {showSettings && (
+            <motion.div 
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              style={{ overflow: 'hidden', marginBottom: '1.5rem' }}
+            >
+              <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--glass-border)', borderRadius: '12px', padding: '1rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+                  <label style={{ margin: 0, fontSize: '0.75rem' }}>API Configuration</label>
+                  <X size={14} style={{ cursor: 'pointer', opacity: 0.5 }} onClick={() => setShowSettings(false)} />
+                </div>
+                <div style={{ position: 'relative' }}>
+                  <Key size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', opacity: 0.4 }} />
+                  <input 
+                    type="password"
+                    placeholder="Enter your API Key (Optional)"
+                    value={apiKey}
+                    onChange={(e) => handleApiKeyChange(e.target.value)}
+                    style={{ 
+                      width: '100%', 
+                      padding: '0.6rem 0.6rem 0.6rem 2rem', 
+                      background: 'rgba(0,0,0,0.2)', 
+                      border: '1px solid var(--glass-border)', 
+                      borderRadius: '8px', 
+                      fontSize: '0.8rem',
+                      color: 'white'
+                    }}
+                  />
+                </div>
+                <p style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
+                  Leave empty to use the system default key. Your key is stored locally in your browser.
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div className="form-group">
           <label>Prompt</label>

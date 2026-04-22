@@ -1,16 +1,51 @@
-# React + Vite
+# GPT-IMAGE-2 PRO
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern AI image generation web application built with React, Vite, and Framer Motion.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **AI Image Generation**: Integrate with the gpt-image-2 API for high-quality image creation.
+- **Responsive Design**: Premium dark mode UI with glassmorphism effects.
+- **Local History**: Save and manage your generation history using IndexedDB (Dexie.js).
+- **Customizable Options**: Select aspect ratios (1:1, 16:9, 9:16) and toggle 2K enhancement.
+- **High Performance**: Built with Vite for ultra-fast development and optimized production builds.
 
-## React Compiler
+## Deployment
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This project is configured for automated deployment to **GitHub Pages** via GitHub Actions.
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Local Development
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Start development server:
+   ```bash
+   npm run dev
+   ```
+
+3. Build for production:
+   ```bash
+   npm run build
+   ```
+
+### GitHub Deployment
+
+1. Create a new repository on GitHub.
+2. Add the remote origin:
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+   ```
+3. Push to main:
+   ```bash
+   git push -u origin main
+   ```
+4. Go to **Settings > Pages** on GitHub and set the source to **GitHub Actions**.
+
+## License
+
+MIT
