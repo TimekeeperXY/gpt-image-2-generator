@@ -181,8 +181,24 @@ export default function App() {
                     }}
                   />
                 </div>
-                <p style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
-                  Leave empty to use the system default key. Your key is stored locally in your browser.
+                <div style={{ marginTop: '0.75rem', padding: '0.75rem', background: 'var(--accent-gradient)', borderRadius: '8px', opacity: 0.9 }}>
+                  <p style={{ fontSize: '0.7rem', color: 'white', fontWeight: '600', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <Sparkles size={12} /> 没有 API KEY？
+                  </p>
+                  <a 
+                    href="https://ai.t8star.cn/register?aff=eC5w67217" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    style={{ fontSize: '0.7rem', color: 'white', textDecoration: 'underline', fontWeight: '500' }}
+                  >
+                    点击此处注册获取令牌
+                  </a>
+                  <p style={{ fontSize: '0.6rem', color: 'rgba(255,255,255,0.8)', marginTop: '0.4rem', lineHeight: '1.4' }}>
+                    注册登录后，充值金额并创建“令牌”，复制后粘贴到上方输入框即可。
+                  </p>
+                </div>
+                <p style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '0.75rem' }}>
+                  设置将保存在本地浏览器中。留空则使用系统默认 Key。
                 </p>
               </div>
             </motion.div>
